@@ -1,0 +1,76 @@
+{
+  "name": "@next-orm/core",
+  "version": "0.1.0",
+  "description": "Eloquent-like ORM with auto-generated CRUD server actions for Next.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./server-actions": {
+      "import": "./dist/server-actions/index.js",
+      "types": "./dist/server-actions/index.d.ts"
+    },
+    "./cms": {
+      "import": "./dist/cms/index.js",
+      "types": "./dist/cms/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "test:run": "vitest run",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm run test:run"
+  },
+  "keywords": [
+    "nextjs",
+    "orm",
+    "mongodb",
+    "server-actions",
+    "crud",
+    "eloquent",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/next-eloquent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/next-eloquent/issues"
+  },
+  "homepage": "https://github.com/your-username/next-eloquent#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "mongodb": "^7.0.0",
+    "zod": "^4.1.12"
+  },
+  "peerDependencies": {
+    "next": ">=16.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^2.1.0",
+    "typescript": "^5",
+    "vitest": "^2.1.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "docs"
+  ]
+}
